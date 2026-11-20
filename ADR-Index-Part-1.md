@@ -72,5 +72,5 @@
 
 ---
 
-Generated from [docs/architecture/adr/README.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/architecture/adr/README.md) on `develop`. Edit the source in the repository, not this page.
+Generated from [docs/architecture/adr/README.md](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/blob/develop/docs/architecture/adr/README.md) on `develop`. Edit the source in the repository, not this page.
 

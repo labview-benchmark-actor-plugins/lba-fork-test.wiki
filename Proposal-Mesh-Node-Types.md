@@ -164,7 +164,7 @@ so a `source` on one plane and a `sink` on the other is a valid, gate-able cross
 ## 10. Throughput (measured — the design's upper limit)
 
 Stress-tested on the working Ubuntu box (6 vCPU, lbabus 0.11.0), loopback to isolate the pipeline from the
-network. Re-runnable via [throughput-stress.sh](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/experiments/ephemeral-mesh/throughput-stress.sh).
+network. Re-runnable via [throughput-stress.sh](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/blob/develop/experiments/ephemeral-mesh/throughput-stress.sh).
 
 | Path | Throughput | Bound by |
 | --- | --- | --- |
@@ -189,5 +189,5 @@ serialization is never the bottleneck.
 
 ---
 
-Generated from [docs/proposals/mesh-node-types.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/proposals/mesh-node-types.md) on `develop`. Edit the source in the repository, not this page.
+Generated from [docs/proposals/mesh-node-types.md](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/blob/develop/docs/proposals/mesh-node-types.md) on `develop`. Edit the source in the repository, not this page.
 

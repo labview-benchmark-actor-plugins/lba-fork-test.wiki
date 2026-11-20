@@ -115,5 +115,5 @@ _Generated for 103 requirements._
 
 ---
 
-Generated from [docs/requirements/traceability-matrix.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/requirements/traceability-matrix.md) on `develop`. Edit the source in the repository, not this page.
+Generated from [docs/requirements/traceability-matrix.md](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/blob/develop/docs/requirements/traceability-matrix.md) on `develop`. Edit the source in the repository, not this page.
 

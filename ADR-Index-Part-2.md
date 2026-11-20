@@ -42,5 +42,5 @@ LINUX takes 0003–0004 (+0010, 0011, 0012, 0013, 0014, 0015, 0016, 0017, 0018, 
 
 ---
 
-Generated from [docs/architecture/adr/README.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/architecture/adr/README.md) on `develop`. Edit the source in the repository, not this page.
+Generated from [docs/architecture/adr/README.md](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/blob/develop/docs/architecture/adr/README.md) on `develop`. Edit the source in the repository, not this page.
 

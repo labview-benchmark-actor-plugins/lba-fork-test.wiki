@@ -34,5 +34,5 @@ The golden VM exists to run objective, reproducible LabVIEW benchmarks and compa
 
 ---
 
-Generated from [docs/benchmarks/benchmark-grid.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/benchmarks/benchmark-grid.md) on `develop`. Edit the source in the repository, not this page.
+Generated from [docs/benchmarks/benchmark-grid.md](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/blob/develop/docs/benchmarks/benchmark-grid.md) on `develop`. Edit the source in the repository, not this page.
 

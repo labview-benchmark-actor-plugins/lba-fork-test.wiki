@@ -4,7 +4,7 @@ This page is split into 11 parts to stay within the wiki page budget of 16384 by
 
 ---
 
-Generated from [docs/requirements/srs.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/requirements/srs.md) on `develop`. Edit the source in the repository, not this page.
+Generated from [docs/requirements/srs.md](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/blob/develop/docs/requirements/srs.md) on `develop`. Edit the source in the repository, not this page.
 
 
 <!-- sections -->

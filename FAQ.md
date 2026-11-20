@@ -32,7 +32,7 @@ Linux (the two comparison planes). The near-term roadmap adds a one-command
 
 Use the Model Context Protocol server and the `lba-open-benchmark-panel`
 language-model tool. See the Command Reference → Agent surface ([[Command-Reference]])
-and [`AGENTS.md`](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/extension-agents/AGENTS.md).
+and [`AGENTS.md`](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/blob/develop/extension-agents/AGENTS.md).
 
 ### What is a "mesh-stress" calibration for?
 
@@ -55,5 +55,5 @@ managed.
 
 ---
 
-Generated from [docs/information-for-users/faq.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/information-for-users/faq.md) on `develop`. Edit the source in the repository, not this page.
+Generated from [docs/information-for-users/faq.md](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/blob/develop/docs/information-for-users/faq.md) on `develop`. Edit the source in the repository, not this page.
 

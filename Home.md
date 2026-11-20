@@ -1,8 +1,10 @@
-# labview-benchmark-actor Wiki
+# labview-benchmark-actor Wiki (test fork)
 
-The spec-driven documentation of [labview-benchmark-actor](https://github.com/svelderrainruiz/labview-benchmark-actor), a VS Code extension for benchmarking LabVIEW across Codespaces, golden VMs, and a coordination mesh.
+This is a test fork: fork-and-wiki validation, throwaway.
 
-This wiki is an Obsidian vault. Clone `https://github.com/svelderrainruiz/labview-benchmark-actor.wiki.git` and open the folder in Obsidian ("Open folder as vault") for the graph, backlink, and outline views. Links are plain `[[Page]]` wikilinks, which Obsidian and the GitHub wiki both understand.
+The spec-driven documentation of [labview-benchmark-actor](https://github.com/labview-benchmark-actor-plugins/lba-fork-test), a VS Code extension for benchmarking LabVIEW across Codespaces, golden VMs, and a coordination mesh.
+
+This wiki is an Obsidian vault. Clone `https://github.com/labview-benchmark-actor-plugins/lba-fork-test.wiki.git` and open the folder in Obsidian ("Open folder as vault") for the graph, backlink, and outline views. Links are plain `[[Page]]` wikilinks, which Obsidian and the GitHub wiki both understand.
 
 Every page is generated from the repository's `docs/` folder on `develop` by `wiki_generate.py`. Edit `docs/`, not these pages; a change made here is overwritten.
 

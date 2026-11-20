@@ -4,8 +4,8 @@ Status: DRAFT (for WIN review — cross-plane parity) · Author: LINUX plane · 
 
 > **P1 (Linux/VirtualBox) is PROVEN LIVE.** The full cattle cycle — golden snapshot → linked clone → boot →
 > lbabus loopback `MESH OK (TCP+UDP)` → **destroy** — runs end to end and seals an `ephemeral-mesh@1` receipt,
-> re-validated offline and gated on every PR. See [experiments/ephemeral-mesh/](https://github.com/svelderrainruiz/labview-benchmark-actor/tree/develop/experiments/ephemeral-mesh)
-> and its sealed [receipt.json](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/experiments/ephemeral-mesh/receipt.json).
+> re-validated offline and gated on every PR. See [experiments/ephemeral-mesh/](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/tree/develop/experiments/ephemeral-mesh)
+> and its sealed [receipt.json](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/blob/develop/experiments/ephemeral-mesh/receipt.json).
 
 ## 1. Summary
 
@@ -85,7 +85,7 @@ identities, clean teardown, no cross-VM run-data), **[[LBA-REQ-007]]** (TCP/UDP 
 2. **No single ephemeral lifecycle** (`build → seal → clone → identity-inject → mesh-prove → destroy → attest`)
    spanning both hypervisors/planes with one spec and one receipt. → one `experiments/ephemeral-mesh/`
    orchestrator wrapping the existing assets. **(P1 delivers the first slice:
-   [run-ephemeral-mesh.mjs](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/experiments/ephemeral-mesh/run-ephemeral-mesh.mjs) does
+   [run-ephemeral-mesh.mjs](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/blob/develop/experiments/ephemeral-mesh/run-ephemeral-mesh.mjs) does
    golden→clone→run→destroy on the Linux/VBox plane; P2 generalizes it to N nodes + both planes.)**
 3. **Credential defaults differ** (`build-virtualbox.sh` = `actor`, `build-vmware.ps1` = `labview`). →
    standardize on `actor` across creation scripts.
@@ -153,5 +153,5 @@ receipt + a shared-runner gate, extending [[LBA-REQ-006]]/007.
 
 ---
 
-Generated from [docs/proposals/ephemeral-mesh.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/proposals/ephemeral-mesh.md) on `develop`. Edit the source in the repository, not this page.
+Generated from [docs/proposals/ephemeral-mesh.md](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/blob/develop/docs/proposals/ephemeral-mesh.md) on `develop`. Edit the source in the repository, not this page.
 

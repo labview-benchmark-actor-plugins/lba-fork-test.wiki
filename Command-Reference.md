@@ -85,10 +85,10 @@ Every panel command above is also openable by an agent through the
 `lba-open-benchmark-panel` **language-model tool** (`panel = run | trend |
 frameCorrelator | crossPlaneTrend | resourceProfile | crossPlaneResource |
 meshCalibration | meshBoard`), and the actor's core tools are exposed over the
-Model Context Protocol server. See [`AGENTS.md`](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/extension-agents/AGENTS.md)
+Model Context Protocol server. See [`AGENTS.md`](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/blob/develop/extension-agents/AGENTS.md)
 and Delivery Profile ([[Delivery-Profile]]).
 
 ---
 
-Generated from [docs/information-for-users/command-reference.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/information-for-users/command-reference.md) on `develop`. Edit the source in the repository, not this page.
+Generated from [docs/information-for-users/command-reference.md](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/blob/develop/docs/information-for-users/command-reference.md) on `develop`. Edit the source in the repository, not this page.
 

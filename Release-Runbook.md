@@ -239,5 +239,5 @@ key material). Then:
 
 ---
 
-Generated from [docs/release/release-runbook.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/release/release-runbook.md) on `develop`. Edit the source in the repository, not this page.
+Generated from [docs/release/release-runbook.md](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/blob/develop/docs/release/release-runbook.md) on `develop`. Edit the source in the repository, not this page.
 

@@ -39,7 +39,7 @@
 | Architecture + decisions | [[Architecture-Packet]] |
 | Testing | [[Test-Plan]] |
 | Configuration management | [[CM-Plan]] |
-| Agent operation | [`AGENTS.md`](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/extension-agents/AGENTS.md) |
+| Agent operation | [`AGENTS.md`](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/blob/develop/extension-agents/AGENTS.md) |
 | Information item catalog (15289) | [[Information-Item-Map]] |
 
 ## Finding things quickly
@@ -53,5 +53,5 @@
 
 ---
 
-Generated from [docs/information-for-users/navigation-and-search.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/information-for-users/navigation-and-search.md) on `develop`. Edit the source in the repository, not this page.
+Generated from [docs/information-for-users/navigation-and-search.md](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/blob/develop/docs/information-for-users/navigation-and-search.md) on `develop`. Edit the source in the repository, not this page.
 

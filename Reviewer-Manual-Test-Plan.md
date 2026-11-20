@@ -271,5 +271,5 @@ File issues for any `FAIL` or `PASS-with-notes` item and link them here.
 
 ---
 
-Generated from [docs/testing/reviewer-manual-test-plan.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/testing/reviewer-manual-test-plan.md) on `develop`. Edit the source in the repository, not this page.
+Generated from [docs/testing/reviewer-manual-test-plan.md](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/blob/develop/docs/testing/reviewer-manual-test-plan.md) on `develop`. Edit the source in the repository, not this page.
 

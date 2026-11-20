@@ -320,5 +320,5 @@ _Generated from 220 gates, 7 correspondence rules, 103 requirements, 90 ADRs, 10
 
 ---
 
-Generated from [docs/testing/test-report.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/testing/test-report.md) on `develop`. Edit the source in the repository, not this page.
+Generated from [docs/testing/test-report.md](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/blob/develop/docs/testing/test-report.md) on `develop`. Edit the source in the repository, not this page.
 

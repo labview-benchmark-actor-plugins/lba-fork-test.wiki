@@ -67,5 +67,5 @@ each with a Proven receipt + gate consistent with the existing LBA-REQ evidence 
 
 ---
 
-Generated from [docs/proposals/labview-authoring-and-lvkit-selftest.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/proposals/labview-authoring-and-lvkit-selftest.md) on `develop`. Edit the source in the repository, not this page.
+Generated from [docs/proposals/labview-authoring-and-lvkit-selftest.md](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/blob/develop/docs/proposals/labview-authoring-and-lvkit-selftest.md) on `develop`. Edit the source in the repository, not this page.
 

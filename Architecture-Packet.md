@@ -4,7 +4,7 @@ This page is split into 6 parts to stay within the wiki page budget of 16384 byt
 
 ---
 
-Generated from [docs/architecture/overview.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/architecture/overview.md) on `develop`. Edit the source in the repository, not this page.
+Generated from [docs/architecture/overview.md](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/blob/develop/docs/architecture/overview.md) on `develop`. Edit the source in the repository, not this page.
 
 
 <!-- sections -->

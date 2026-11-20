@@ -82,5 +82,5 @@ Every merge into a long-lived branch (`main`, `develop`) is `--no-ff`, so shared
 
 ---
 
-Generated from [docs/cm/cm-plan.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/cm/cm-plan.md) on `develop`. Edit the source in the repository, not this page.
+Generated from [docs/cm/cm-plan.md](https://github.com/labview-benchmark-actor-plugins/lba-fork-test/blob/develop/docs/cm/cm-plan.md) on `develop`. Edit the source in the repository, not this page.
 
