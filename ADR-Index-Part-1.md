@@ -1,0 +1,76 @@
+# Architecture Decision Records — labview-benchmark-actor (part 1 of 2)
+
+> Standards baseline: `repo-standards-review` v0.12.0. ADRs support the 42010
+> architecture description. Format: Status / Context / Decision / Consequences /
+> Traces-to.
+
+
+## Index
+
+
+| ADR | Title | Owner | Status | Traces to |
+| --- | --- | --- | --- | --- |
+| [[ADR-0001]] | Run-result schema (metrics + time-indexed pictures on one clock) | WIN | Proposed | [[LBA-REQ-003]] |
+| [[ADR-0002]] | Viewer: single selected-time source of truth | WIN | Proposed | [[LBA-REQ-004]], [[LBA-REQ-005]] |
+| [[ADR-0003]] | Coordination bus wire format (length-prefixed JSON over TCP) | LINUX | Proposed | [[LBA-REQ-007]] |
+| [[ADR-0004]] | UDP presence/liveness + advisory coordination time (no cross-VM comparison) | LINUX | Proposed | [[LBA-REQ-006]], [[LBA-REQ-007]] |
+| [[ADR-0005]] | Image/frame storage via mprr ring buffer in the VM cleanroom (no image transport over the bus) | WIN | Proposed | [[LBA-REQ-003]], [[LBA-REQ-005]] |
+| [[ADR-0006]] | Run concentration to the operator host + ollama comparison (no cross-VM comparison) | WIN | Proposed | [[LBA-REQ-010]] |
+| [[ADR-0007]] | Image-derived timing binds to the pixel-decoded binary strip (cross-platform); colon time is human-only | WIN | Accepted | [[LBA-REQ-003]], [[LBA-REQ-005]] |
+| [[ADR-0008]] | Interactive host-Ollama drive + mirrored host/VM Copilot build-coordination over lbabus net | WIN | Proposed | [[LBA-REQ-007]], [[LBA-REQ-010]] |
+| [[ADR-0009]] | Absorb the mprr ring-buffer and self-test timing model as self-owned (retire the external `svelderrainruiz/mprr` dependency) | WIN | Accepted | [[LBA-REQ-003]], [[LBA-REQ-005]], [[LBA-REQ-009]] |
+| [[ADR-0010]] | GitFlow is the branch-governance doctrine (`main` protected + `develop` integration; feature/release/hotfix rules) | LINUX | Accepted | [[LBA-REQ-008]], [[LBA-REQ-016]] |
+| [[ADR-0011]] | AI-provider uplift is delegated to cleanroom actors over the coordination bus | LINUX | Accepted | [[LBA-REQ-018]] |
+| [[ADR-0012]] | The benchmark actor exposes its tools to agents through a Model Context Protocol server | LINUX | Accepted | [[LBA-REQ-019]] |
+| [[ADR-0013]] | Adopt an enforced ISO/IEC/IEEE 42010 correspondence graph as the traceability architecture | LINUX | Accepted | [[LBA-REQ-008]], [[LBA-REQ-021]], [[LBA-REQ-022]] |
+| [[ADR-0014]] | Actor Corroboration Grid: multi-witness release corroboration | LINUX | Accepted | [[LBA-REQ-023]] |
+| [[ADR-0015]] | Corroboration quorum + graded confidence | LINUX | Accepted | [[LBA-REQ-024]] |
+| [[ADR-0016]] | Provenance and attestation for the corroboration grid | LINUX | Accepted | [[LBA-REQ-025]] |
+| [[ADR-0017]] | Witness independence for the corroboration grid | LINUX | Accepted | [[LBA-REQ-026]] |
+| [[ADR-0018]] | Reviewer station for the corroboration grid | LINUX | Accepted | [[LBA-REQ-027]] |
+| [[ADR-0019]] | Mesh integration for the corroboration grid | LINUX | Accepted | [[LBA-REQ-028]] |
+| [[ADR-0020]] | MCP orchestration surface for the corroboration grid | LINUX | Accepted | [[LBA-REQ-029]] |
+| [[ADR-0021]] | Pull requests target develop, not main | LINUX | Accepted | [[LBA-REQ-030]] |
+| [[ADR-0022]] | Signed Merkle transparency log + verify-before-install | LINUX | Accepted | [[LBA-REQ-031]] |
+| [[ADR-0023]] | Personal golden-VM onboarding (Ubuntu + LabVIEW CE) for the community | LINUX | Accepted | [[LBA-REQ-033]], [[LBA-REQ-038]], [[LBA-REQ-039]], [[LBA-REQ-044]], [[LBA-REQ-046]], [[LBA-REQ-047]], [[LBA-REQ-048]], [[LBA-REQ-049]] |
+| [[ADR-0024]] | Govern 26514 information for users as a fail-closed requirement | LINUX | Accepted | [[LBA-REQ-034]] |
+| [[ADR-0025]] | Generate the 29119-3 test report + ISO 10007 status accounting from the verification apparatus | LINUX | Accepted | [[LBA-REQ-035]] |
+| [[ADR-0026]] | Make the signed, corroborated release procedure a gated 15289 information item | LINUX | Accepted | [[LBA-REQ-036]] |
+| [[ADR-0027]] | Self-audit the five-lens standards posture at clause-evidence granularity, gated 25/25 fail-closed | LINUX | Accepted | [[LBA-REQ-037]] |
+| [[ADR-0028]] | Distribute the workload across an N-instance ripgrep-only pool, capacity-weighted and budget-capped | LINUX | Accepted | [[LBA-REQ-040]] |
+| [[ADR-0029]] | Capability-aware task routing across the distributed instance pool | LINUX | Accepted | [[LBA-REQ-041]] |
+| [[ADR-0030]] | Cross-plane LabVIEW liveness: prove >= 2 independent activated LabVIEW planes via the known-answer probe | LINUX | Accepted | [[LBA-REQ-042]] |
+| [[ADR-0031]] | Cross-plane VI Analyzer determinism: the same config yields the same resultHash across LabVIEW planes | LINUX | Accepted | [[LBA-REQ-043]], [[LBA-REQ-050]] |
+| [[ADR-0032]] | Human-assisted VM bridge: the agent drives the golden VM, the human types the secrets | LINUX | Accepted | [[LBA-REQ-045]] |
+| [[ADR-0033]] | Icon-editor CI benchmarks in the NI LabVIEW container (2-actor grid -- build + test) | LINUX | Accepted | [[LBA-REQ-051]], [[LBA-REQ-052]], [[LBA-REQ-053]] |
+| [[ADR-0034]] | Benchmark Observatory -- suite-wide benchmark-type x plane coverage + determinism map above the grid | LINUX | Accepted | [[LBA-REQ-054]] |
+| [[ADR-0035]] | Handoff Beacon Protocol -- human-in-the-loop steps become machine-observable beacons the agent awaits (capture-status first) | LINUX | Accepted | [[LBA-REQ-055]] |
+| [[ADR-0036]] | Agent->human request beacon -- the agent's ask surfaces in the VM as a notification with a "Mark step done" action that writes an op-done beacon (under the Handoff Beacon Protocol) | LINUX | Accepted | [[LBA-REQ-056]] |
+| [[ADR-0037]] | Reviewer visual verdict beacon -- the human's PASS/FAIL of a release candidate, Ed25519-signed in the VM (mapping to acg-human-signoff-v1), gating the release with the plane agreement | LINUX | Accepted | [[LBA-REQ-057]] |
+| [[ADR-0038]] | Reviewer verdict bus announcement -- the signed verdict posts to the lbabus coordination bus with a semantic type (RESOLVED/REFINE/BLOCKED) so remote actors see the human's PASS/FAIL | LINUX | Accepted | [[LBA-REQ-058]] |
+| [[ADR-0039]] | Host<->VM-agent closed loop over the lbabus net TCP bus -- the host awaits the VM agent's correlated reply (await-agent-reply) after driving its chat, and the reviewer verdict announces with a semantic net type (RESOLVED/REFINE/BLOCKED), off GitHub Discussions | LINUX | Accepted | [[LBA-REQ-059]] |
+| [[ADR-0040]] | Live-only net coordination -- a per-actor `net listen --log` receive-log + `net poll` read side replaces the GitHub-Discussion post/poll (no central/async store; offline peers miss a post), the first increment of retiring Discussions | LINUX | Accepted | [[LBA-REQ-060]] |
+| [[ADR-0041]] | Bus transport selection in the extension -- Discussion (default) or the live-only `lbabus net` TCP bus (opt-in); postNote/pollBus/verdict announcement ride net send/net poll when configured, off-Discussions step 2 | LINUX | Accepted | [[LBA-REQ-061]] |
+| [[ADR-0042]] | MCP coordination tools transport selection -- the provider passes the transport config as env and the stdio server routes poll_coordination_bus/post_coordination_note to net poll/net send under net (Discussion default), off-Discussions step 3 | LINUX | Accepted | [[LBA-REQ-062]] |
+| [[ADR-0043]] | post-verdict.mjs transport selection -- the reviewer verdict announcer emits net send under COLLAB_TRANSPORT=net (Discussion default, so the release CI is unchanged), off-Discussions step 4 | LINUX | Accepted | [[LBA-REQ-063]] |
+| [[ADR-0044]] | Drop the release-CI GitHub-Discussion verdict announce -- the committed signed verdict (keyless counter-signed) is the durable record; supersedes the CI-announce portion of [[ADR-0038]], off-Discussions step 5 | LINUX | Accepted | [[LBA-REQ-064]] |
+| [[ADR-0045]] | Flip the coordination default to `net` + graceful no-op when unconfigured (net poll no-log + net send --skip-if-no-peer exit 0); Discussion becomes a legacy opt-out; updates the [[ADR-0041]]/0042/0043 defaults + softens the [[ADR-0040]] poll fail-closed, off-Discussions step 6 | LINUX | Accepted | [[LBA-REQ-065]] |
+| [[ADR-0046]] | Collapse the coordination product surface to net-only (remove the GitHub-Discussion opt-out) -- the extension/MCP/post-verdict are net send/poll only, the busTransport selection setting is removed; supersedes the transport-selection of [[ADR-0041]]/0042/0043; the CLI Discussion-transport removal is the deferred step 8, off-Discussions step 7 | LINUX | Accepted | [[LBA-REQ-066]] |
+| [[ADR-0047]] | Remove the GitHub-Discussion transport from the lbabus CLI (init/post/poll/wait/delta + the GraphQL Discussion client) -- GitHubGraphQL is REST-only (releases for selfcheck + issue comments for defect); the live-only net TCP bus is the sole coordination transport; completes the off-Discussions migration, step 8 (final) | LINUX | Accepted | [[LBA-REQ-067]] |
+| [[ADR-0048]] | Retire [[LBA-REQ-013]] (message priority + addressing) -- superseded by the live-only net model (no async inbox to triage; net send --hosts targets a peer); delete the dead CollabMessage/Priority model, off-Discussions step 8b | LINUX | Accepted | [[LBA-REQ-013]] |
+| [[ADR-0049]] | Net-only live VM-agent drive -- govern the released-CLI closed loop as a committed receipt: the host drives the reviewer VM to run the released net-only lbabus (collab-cli-v0.15.0) + the VM reports task-correlated results back over lbabus net (the sole path); a fail-closed verifier seals the real WIN drives + the net-only proof + re-derives the digest; builds on [[LBA-REQ-059]]/ADR-0039 | LINUX | Accepted | [[LBA-REQ-068]] |
+| [[ADR-0050]] | Release-with-review drive -- bind the net-staged candidate to the signed + announced visual verdict: a fail-closed verifier REUSES verifyReviewerVerdict/gateVisualReview/buildVerdictBusPost + proves the candidate staged over net ([[LBA-REQ-068]]), signed by an enrolled reviewer ([[LBA-REQ-057]]), and announced over net ([[LBA-REQ-058]]) are the SAME candidate; seals one real round (ext 0.5.0) | LINUX | Accepted | [[LBA-REQ-069]] |
+| [[ADR-0051]] | Composite release decision (capstone) -- bind the machine corroboration gate (gateReleasePublish, [[ADR-0018]]) to the human visual gate (gateVisualReview, [[LBA-REQ-057]]) over the SAME net-staged candidate ([[LBA-REQ-068]]/069): a fail-closed verifier REUSES gateReleaseWithReview + adds the cross-gate binding (quorum consensus == candidate == visual target, staged over net); seals one real round (ext 0.5.0) | LINUX | Accepted | [[LBA-REQ-070]] |
+| [[ADR-0052]] | Enforce the composite release decision in the extension release workflow -- verify-composite-release.mjs (REUSES the gated composite validateReceipt) runs in extension-release.yml's agreement job (fail-closed) and the publish release job needs it, so no .vsix publishes without a proven, candidate-bound composite decision ([[LBA-REQ-070]]); gate composite-release-enforced | LINUX | Accepted | [[LBA-REQ-071]] |
+| [[ADR-0053]] | Cross-plane launch-benchmark parity -- the flagship launch-to-ready benchmark measures a plane-dependent quantity (~2604 ms Linux vs ~2410 ms Windows), so its cross-plane identity is the benchmark SPEC (metric + workload + sample count), not the series; a fail-closed verifier seals a committed parity receipt derived from the real committed launch trends, timing recorded as a performance witness; realizes the roadmap Phase 2/4 parity metric | LINUX | Accepted | [[LBA-REQ-072]] |
+| [[ADR-0054]] | Mesh-run cross-plane fulfillment (the North Star loop, roadmap Phase 3) -- a dispatched cross-plane benchmark run is proven fulfilled by >= N distinct enrolled actors from the requested planes, each returning a valid plane-tagged receipt for the same benchmark identity (reuses launchParity [[LBA-REQ-072]]), no central DB; composes the mesh registry ([[LBA-REQ-039]]) + provider-delegation dispatch ([[LBA-REQ-018]]); seals a real 2-actor run (golden-linux + golden-win) | LINUX | Accepted | [[LBA-REQ-073]] |
+| [[ADR-0055]] | GitHub-native mesh-run dispatch transport (roadmap Phase 3) -- a repository_dispatch(mesh-run) workflow carries a validated mesh-run-dispatch@1 request bound to its fulfillment (same [[LBA-REQ-072]] identity) + gates the returned receipts with meshFulfillment ([[LBA-REQ-073]]); the repo IS the queue, no central server; gate mesh-run-dispatch-wired | LINUX | Accepted | [[LBA-REQ-074]] |
+| [[ADR-0056]] | The mesh coverage observatory (roadmap Phase 3->4) -- folds the governed mesh-run receipts (dispatch [[LBA-REQ-074]] + fulfillment [[LBA-REQ-073]] + cross-plane parity [[LBA-REQ-072]]) into a mesh-coverage-observatory@1 coverage matrix + consistency ledger (benchmarks x planes x actors, and whether each run's dispatch/fulfillment/parity name the SAME identity); re-derived byte-stably from the source receipts + grounded in the real fulfillment; gate mesh-coverage-observatory | LINUX | Accepted | [[LBA-REQ-075]] |
+| [[ADR-0057]] | The live fan-out contract (roadmap Phase 3) -- governs the tasking + collection BETWEEN dispatch ([[LBA-REQ-074]]) + fulfillment ([[LBA-REQ-073]]): meshFanout.mjs derives an identity-bound actor-tasking@1 per requested plane + validates a receipt-collection@1 mapping returned receipts back to tasks (bound via the [[LBA-REQ-072]] identity); the committed tasking re-derives from the dispatch + the collection reconstructs the committed fulfillment; gate mesh-live-fanout-wired | LINUX | Accepted | [[LBA-REQ-076]] |
+| [[ADR-0058]] | The opt-in verified tier (roadmap Phase 3) -- each returned mesh-actor receipt is SIGNED by the actor enrolled Ed25519 key (reusing the [[ADR-0016]] acg-provenance signBundle/verifyWitnessAttestation) + a verified-receipt-collection@1 admits it only when the attestation verifies against the enrolled mesh-actor-keys.json allowlist; committed public keys + verified collection re-verify offline; gate mesh-verified-tier-attested | LINUX | Accepted | [[LBA-REQ-077]] |
+| [[ADR-0059]] | Transparency-log the mesh-actor attestations (roadmap Phase 3) -- each verified-tier attestation is recorded into an RFC-6962 signed Merkle log (reusing the [[ADR-0022]] acg-transparency recordRelease/verifyReleaseInclusion) + a logged-verified-collection@1 admits it only when its inclusion proof reconstructs the enrolled-key-signed tree head; committed log public key + logged collection re-verify offline; gate mesh-attestations-transparency-logged | LINUX | Accepted | [[LBA-REQ-078]] |
+
+---
+
+Generated from [docs/architecture/adr/README.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/architecture/adr/README.md) on `develop`. Edit the source in the repository, not this page.
+
